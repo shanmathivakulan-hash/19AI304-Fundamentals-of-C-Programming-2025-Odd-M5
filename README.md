@@ -4,7 +4,7 @@
 ## 10. Implementation of programs using pointer arithmetic.
 # Ex.No:21
   Implement a C program to demonstrate call by value and call by reference by swapping two integers using separate functions.
-# Date : 
+# Date : 02/12/2026
 # Aim:
  To implement a C program that illustrates the difference between call by value and call by reference by swapping two integer variables using two separate functions.
 # Algorithm:
@@ -39,7 +39,39 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+void callByValue(int a, int b)
+{
+    int t = a;
+    a = b;
+    b = t;
+    printf("Call by Value: a=%d b=%d\n", a, b);
+}
+
+void callByReference(int *a, int *b)
+{
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main()
+{
+    int a = 10, b = 20;
+
+    callByValue(a, b);
+    printf("After Call by Value: a=%d b=%d\n", a, b);
+
+    callByReference(&a, &b);
+    printf("After Call by Reference: a=%d b=%d\n", a, b);
+
+    return 0;
+}
 # Output:
+
+<img width="1907" height="852" alt="image" src="https://github.com/user-attachments/assets/03c968d6-d548-49d4-9dd6-c7fb169f0538" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -48,7 +80,7 @@
 # IAPR-5- Module 5 - FoC
 # Ex.No:22
   Implement a C program to generate the Fibonacci series using a recursive function. The program should accept a positive integer n and display the first n terms of the Fibonacci sequence.
-# Date : 
+# Date : 02/12/2026
 # Aim:
   To implement a C program that uses a recursive function to generate and display the Fibonacci series for a given number of terms.
 # Algorithm:
@@ -77,7 +109,38 @@
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+int fibonacci(int n)
+{
+    if (n <= 1)
+        return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Enter a positive integer");
+        return 0;
+    }
+
+    printf("Fibonacci Series: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", fibonacci(i));
+
+    return 0;
+}
 # Output:
+
+<img width="1907" height="851" alt="image" src="https://github.com/user-attachments/assets/5b0b892f-a488-406c-8f1c-72fa47f0862c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -86,7 +149,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:23
    Implement a C program to demonstrate recursion by printing a sequence of even or odd numbers from a given lower limit to an upper limit, with each recursive call progressing by 2.
-# Date : 
+# Date : 02/12/2026
 # Aim:
   To implement a C program that uses a recursive function to print even or odd numbers in a specified range based on the starting value provided by the user.
 # Algorithm:
@@ -119,7 +182,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printNumbers(int l, int u)
+{
+    if (l > u)
+        return;
+
+    printf("%d ", l);
+    printNumbers(l + 2, u);
+}
+
+int main()
+{
+    int l, u;
+
+    printf("Enter lower and upper limits: ");
+    scanf("%d %d", &l, &u);
+
+    printf("Even numbers: ");
+    if (l % 2 != 0)
+        l++;
+
+    printNumbers(l, u);
+
+    return 0;
+}
 # Output:
+
+<img width="1917" height="857" alt="image" src="https://github.com/user-attachments/assets/d5708e3e-5558-4329-a296-bda8eb29b36b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -128,7 +220,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:24
    Implement a C program that dynamically allocates memory using calloc(), accepts integer inputs from the user, computes their sum, and prints the sum.
-# Date : 
+# Date : 02/12/2026
 # Aim:
   To implement a C program that dynamically allocates memory for an array of integers using calloc(), accepts elements from the user, computes their sum, and displays the sum.
 # Algorithm:
@@ -161,7 +253,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *a, n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    a = (int *)calloc(n, sizeof(int));
+
+    if (a == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum += a[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(a);
+    return 0;
+}
 # Output:
+
+<img width="1907" height="862" alt="image" src="https://github.com/user-attachments/assets/6ecf0e28-b262-424c-ae9a-8e4fb49b1def" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -170,7 +295,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-5- Module 5 - FoC
 # Ex.No:25
    Implement a C program that reads a set of integers into an array and displays the array elements using a user-defined function.
-# Date : 
+# Date : 02/12/2026
 # Aim:
   To implement a C program that reads integers into an array and displays the elements using a user-defined function.
 # Algorithm:
@@ -197,6 +322,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(int a[], int n)
+{
+    int i;
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Array elements: ");
+    display(a, n);
+
+    return 0;
+}
 # Output:
+
+<img width="1897" height="842" alt="image" src="https://github.com/user-attachments/assets/220a5652-10f1-4cb8-8c40-d8fc1d5cf9fd" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
